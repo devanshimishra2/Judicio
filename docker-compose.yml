@@ -1,0 +1,16 @@
+# Optional: run PostgreSQL instead of the default SQLite.
+#   docker compose up -d
+# then in backend/.env set:  DB_DIALECT=postgres  (other DB_* values already match)
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: legaltech
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
